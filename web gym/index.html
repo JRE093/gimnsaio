@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitnessPro Center - Tu Gimnasio de Confianza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .access-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 2.5rem;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Horarios */
+        .schedule-container {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .schedule-table th {
+            background-color: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Entrenadores */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trainer-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .trainer-img {
+            height: 250px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .trainer-info {
+            padding: 25px;
+        }
+
+        .trainer-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .trainer-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Formularios de acceso */
+        .access-forms {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .access-forms.active {
+            display: flex;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-form {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #777;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-form:hover {
+            color: var(--secondary-color);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .form-title h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .access-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .schedule-container {
+                padding: 20px;
+            }
+            
+            .schedule-table th, .schedule-table td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Público -->
+    <header id="public-header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <div class="logo-text">
+                    <h1>Fitness<span>Pro</span> Center</h1>
+                    <p>Transforma tu cuerpo, transforma tu vida</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#schedule">Horarios</a></li>
+                    <li><a href="#trainers">Entrenadores</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="access-buttons">
+                <a href="#" class="btn btn-secondary btn-small" id="client-login-btn">Acceso Clientes</a>
+                <a href="#" class="btn btn-outline btn-small" id="admin-login-btn">Acceso Administrador</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Transforma tu cuerpo, transforma tu vida</h2>
+            <p>En FitnessPro Center ofrecemos las mejores instalaciones, equipos modernos y entrenadores certificados para ayudarte a alcanzar tus metas fitness. Únete a nuestra comunidad hoy mismo.</p>
+            <a href="#contact" class="btn">¡Únete Ahora!</a>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos una amplia gama de servicios para satisfacer todas tus necesidades de fitness</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Área de Pesas</h3>
+                        <p>Equipos modernos y de última generación para entrenamiento de fuerza y musculación.</p>
+                        <a href="#" class="btn btn-outline btn-small">Más información</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Clases Grupales</h3>
+                        <p>Spinning, yoga, crossfit, zumba y más. Clases para todos los niveles y edades.</p>
+                        <a href="#" class="btn btn-outline btn-small">Más información</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Entrenamiento Personal</h3>
+                        <p>Entrenadores certificados que crearán un plan personalizado para alcanzar tus objetivos.</p>
+                        <a href="#" class="btn btn-outline btn-small">Más información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Horarios -->
+    <section id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Horarios</h2>
+                <p>Estamos abiertos para que entrenes cuando mejor te convenga</p>
+            </div>
+            
+            <div class="schedule-container">
+                <h3 style="text-align: center; margin-bottom: 20px;">Horario Semanal</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Horario</th>
+                            <th>Clase Destacada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lunes - Viernes</td>
+                            <td>6:00 AM - 10:00 PM</td>
+                            <td class="highlight">CrossFit (6:00 PM)</td>
+                        </tr>
+                        <tr>
+                            <td>Sábado</td>
+                            <td>8:00 AM - 8:00 PM</td>
+                            <td class="highlight">Yoga (10:00 AM)</td>
+                        </tr>
+                        <tr>
+                            <td>Domingo</td>
+                            <td>9:00 AM - 6:00 PM</td>
+                            <td class="highlight">Spinning (11:00 AM)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align: center; margin-top: 20px; opacity: 0.8;">* Consulta el horario completo de clases en recepción</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Entrenadores -->
+    <section id="trainers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Entrenadores</h2>
+                <p>Conoce a nuestro equipo de profesionales certificados</p>
+            </div>
+            
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+                    <div class="trainer-info">
+                        <h3>Carlos Méndez</h3>
+                        <p>Especialista en CrossFit y entrenamiento funcional</p>
+                        <p>10 años de experiencia</p>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80');"></div>
+                    <div class="trainer-info">
+                        <h3>María González</h3>
+                        <p>Instructora de Spinning y ciclismo indoor</p>
+                        <p>8 años de experiencia</p>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <div class="trainer-img" style="background-image: url('https://images.unsplash.com/photo-1548690312-e3b507d8c110?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80');"></div>
+                    <div class="trainer-info">
+                        <h3>Javier López</h3>
+                        <p>Especialista en Yoga y Pilates</p>
+                        <p>12 años de experiencia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formularios de Acceso -->
+    <div class="access-forms" id="access-forms">
+        <!-- Formulario de Cliente -->
+        <div class="form-container" id="client-form">
+            <button class="close-form" id="close-client-form"><i class="fas fa-times"></i></button>
+            <div class="form-title">
+                <h3>Acceso Clientes</h3>
+                <p>Ingresa con tu cuenta para acceder a tus datos</p>
+            </div>
+            
+            <div id="client-message" class="message hidden"></div>
+            
+            <form id="client-login-form">
+                <div class="form-group">
+                    <label for="client-email">Correo Electrónico</label>
+                    <input type="email" id="client-email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-password">Contraseña</label>
+                    <input type="password" id="client-password" class="form-control" placeholder="Tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+            
+            <div class="form-footer">
+                <p>¿No tienes cuenta? <a href="#" id="show-client-register">Regístrate aquí</a></p>
+            </div>
+        </div>
+
+        <!-- Formulario de Registro Cliente -->
+        <div class="form-container hidden" id="client-register-form">
+            <button class="close-form" id="close-client-register"><i class="fas fa-times"></i></button>
+            <div class="form-title">
+                <h3>Registro de Cliente</h3>
+                <p>Crea tu cuenta para acceder a todos los beneficios</p>
+            </div>
+            
+            <div id="client-register-message" class="message hidden"></div>
+            
+            <form id="client-register">
+                <div class="form-group">
+                    <label for="register-name">Nombre Completo</label>
+                    <input type="text" id="register-name" class="form-control" placeholder="Tu nombre completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-email">Correo Electrónico</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-phone">Teléfono</label>
+                    <input type="tel" id="register-phone" class="form-control" placeholder="Tu número de teléfono" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-password">Contraseña</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="Crea una contraseña" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="register-confirm">Confirmar Contraseña</label>
+                    <input type="password" id="register-confirm" class="form-control" placeholder="Confirma tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">Registrarse</button>
+            </form>
+            
+            <div class="form-footer">
+                <p>¿Ya tienes cuenta? <a href="#" id="show-client-login">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+
+        <!-- Formulario de Administrador -->
+        <div class="form-container" id="admin-form">
+            <button class="close-form" id="close-admin-form"><i class="fas fa-times"></i></button>
+            <div class="form-title">
+                <h3>Acceso Administrador</h3>
+                <p>Ingresa con tus credenciales de administrador</p>
+            </div>
+            
+            <div id="admin-message" class="message hidden"></div>
+            
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">Usuario</label>
+                    <input type="text" id="admin-username" class="form-control" placeholder="Usuario administrador" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password">Contraseña</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="Contraseña de administrador" required>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Acceder al Sistema</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>FitnessPro Center</h3>
+                    <p style="color: #bbb; margin-top: 20px;">Transformamos vidas a través del fitness desde 2010. Nuestro compromiso es tu bienestar.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#services">Servicios</a></li>
+                        <li><a href="#schedule">Horarios</a></li>
+                        <li><a href="#trainers">Entrenadores</a></li>
+                        <li><a href="#" id="footer-client-login">Acceso Clientes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Av. Fitness 123, Ciudad</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@fitnesspro.com</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Lun-Vie: 6am-10pm</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FitnessPro Center. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de ejemplo para usuarios y administradores
+        const demoUsers = [
+            { email: "cliente@demo.com", password: "123456", name: "Ana Martínez", phone: "+34 600 123 456" },
+            { email: "usuario@demo.com", password: "123456", name: "Luis Rodríguez", phone: "+34 600 654 321" }
+        ];
+        
+        const adminCredentials = {
+            username: "admin",
+            password: "admin123"
+        };
+        
+        // Elementos del DOM
+        const accessForms = document.getElementById('access-forms');
+        const clientForm = document.getElementById('client-form');
+        const clientRegisterForm = document.getElementById('client-register-form');
+        const adminForm = document.getElementById('admin-form');
+        
+        // Mostrar formulario de cliente
+        document.getElementById('client-login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            accessForms.classList.add('active');
+            clientForm.classList.remove('hidden');
+            clientRegisterForm.classList.add('hidden');
+            adminForm.classList.add('hidden');
+            document.getElementById('client-message').classList.add('hidden');
+        });
+        
+        // Mostrar formulario de administrador
+        document.getElementById('admin-login-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            accessForms.classList.add('active');
+            clientForm.classList.add('hidden');
+            clientRegisterForm.classList.add('hidden');
+            adminForm.classList.remove('hidden');
+            document.getElementById('admin-message').classList.add('hidden');
+        });
+        
+        // Enlaces en el footer
+        document.getElementById('footer-client-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            accessForms.classList.add('active');
+            clientForm.classList.remove('hidden');
+            clientRegisterForm.classList.add('hidden');
+            adminForm.classList.add('hidden');
+            document.getElementById('client-message').classList.add('hidden');
+        });
+        
+        // Cerrar formularios
+        document.getElementById('close-client-form').addEventListener('click', function() {
+            accessForms.classList.remove('active');
+        });
+        
+        document.getElementById('close-admin-form').addEventListener('click', function() {
+            accessForms.classList.remove('active');
+        });
+        
+        document.getElementById('close-client-register').addEventListener('click', function() {
+            accessForms.classList.remove('active');
+        });
+        
+        // Alternar entre login y registro de cliente
+        document.getElementById('show-client-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            clientForm.classList.add('hidden');
+            clientRegisterForm.classList.remove('hidden');
+            document.getElementById('client-register-message').classList.add('hidden');
+        });
+        
+        document.getElementById('show-client-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            clientForm.classList.remove('hidden');
+            clientRegisterForm.classList.add('hidden');
+            document.getElementById('client-message').classList.add('hidden');
+        });
+        
+        // Login de cliente - Redirigir a usuario.html
+        document.getElementById('client-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('client-email').value;
+            const password = document.getElementById('client-password').value;
+            const message = document.getElementById('client-message');
+            
+            // Buscar usuario en los datos de ejemplo
+            const user = demoUsers.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Login exitoso - Redirigir a usuario.html
+                message.textContent = "¡Inicio de sesión exitoso! Redirigiendo...";
+                message.className = "message success";
+                message.classList.remove('hidden');
+                
+                // Guardar datos del usuario en localStorage para usar en usuario.html
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('userType', 'client');
+                
+                // Redirigir después de 1 segundo
+                setTimeout(function() {
+                    window.location.href = "usuario.html";
+                }, 1000);
+            } else {
+                // Login fallido
+                message.textContent = "Correo o contraseña incorrectos.";
+                message.className = "message error";
+                message.classList.remove('hidden');
+            }
+        });
+        
+        // Registro de cliente
+        document.getElementById('client-register').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+            const message = document.getElementById('client-register-message');
+            
+            // Validaciones
+            if (password !== confirmPassword) {
+                message.textContent = "Las contraseñas no coinciden";
+                message.className = "message error";
+                message.classList.remove('hidden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                message.textContent = "La contraseña debe tener al menos 6 caracteres";
+                message.className = "message error";
+                message.classList.remove('hidden');
+                return;
+            }
+            
+            // Verificar si el usuario ya existe
+            const userExists = demoUsers.find(u => u.email === email);
+            
+            if (userExists) {
+                message.textContent = "Este correo ya está registrado";
+                message.className = "message error";
+                message.classList.remove('hidden');
+                return;
+            }
+            
+            // Registro exitoso
+            message.textContent = "¡Registro exitoso! Ahora puedes iniciar sesión";
+            message.className = "message success";
+            message.classList.remove('hidden');
+            
+            // Limpiar formulario
+            document.getElementById('client-register').reset();
+            
+            // Mostrar formulario de login después de 2 segundos
+            setTimeout(function() {
+                clientForm.classList.remove('hidden');
+                clientRegisterForm.classList.add('hidden');
+                document.getElementById('client-email').value = email;
+                document.getElementById('client-password').value = password;
+            }, 2000);
+        });
+        
+        // Login de administrador - Redirigir a admin.html
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            const message = document.getElementById('admin-message');
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                // Login exitoso - Redirigir a admin.html
+                message.textContent = "Acceso concedido. Redirigiendo al panel de administración...";
+                message.className = "message success";
+                message.classList.remove('hidden');
+                
+                // Guardar datos en localStorage para usar en admin.html
+                localStorage.setItem('adminUser', JSON.stringify({ username, name: "Administrador" }));
+                localStorage.setItem('userType', 'admin');
+                
+                // Redirigir después de 1 segundo
+                setTimeout(function() {
+                    window.location.href = "admin.html";
+                }, 1000);
+            } else {
+                // Login fallido
+                message.textContent = "Usuario o contraseña incorrectos.";
+                message.className = "message error";
+                message.classList.remove('hidden');
+            }
+        });
+        
+        // Cerrar formularios haciendo clic fuera de ellos
+        accessForms.addEventListener('click', function(e) {
+            if (e.target === accessForms) {
+                accessForms.classList.remove('active');
+            }
+        });
+        
+        // Navegación suave para enlaces internos
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

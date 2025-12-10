@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitnessPro - Sistema de Gestión de Gimnasio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+   
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <h1>Fitness<span>Pro</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-module="dashboard">Vista General</a></li>
+                    <li><a href="#" class="nav-link" data-module="admin">Administración</a></li>
+                    <li><a href="#" class="nav-link" data-module="users">Usuarios</a></li>
+                    <li><a href="#" class="nav-link" data-module="classes">Clases</a></li>
+                    <li><a href="#" class="nav-link" data-module="trainers">Entrenadores</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div>
+                    <p>Admin: <strong>Juan</strong></p>
+                    <button class="logout-btn" id="logout-btn">
+    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+</button>
+
+                    <small></small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            
+      
+    <main class="container">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3>Módulos del Sistema</h3>
+                <ul>
+                    <li><a href="#" class="sidebar-link active" data-module="dashboard"><i class="fas fa-tachometer-alt"></i> Vista General</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="admin"><i class="fas fa-cog"></i> Administración</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="users"><i class="fas fa-users"></i> Usuarios</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="classes"><i class="fas fa-calendar-alt"></i> Clases</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="trainers"><i class="fas fa-user-tie"></i> Entrenadores</a></li>
+                    
+                </ul>
+            </aside>
+
+            <div class="content">
+                <!-- Vista General -->
+                <div id="dashboard" class="module-content active">
+                    <div class="module-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h2>Vista General del Gimnasio</h2>
+                    </div>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-card-content">
+                                <h3>324</h3>
+                                <p>Miembros Activos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="stat-card-content">
+                                <h3>18</h3>
+                                <p>Clases Hoy</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-3">
+                            <i class="fas fa-user-tie"></i>
+                            <div class="stat-card-content">
+                                <h3>12</h3>
+                                <p>Entrenadores</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-4">
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="stat-card-content">
+                                <h3>S/8,420</h3>
+                                <p>Ingresos del Mes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Próximas Clases del Día</h3>
+                    <div class="class-schedule">
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h4>Spinning Avanzado</h4>
+                                <p><i class="far fa-clock"></i> 9:00 AM - 10:00 AM</p>
+                            </div>
+                            <div class="class-body">
+                                <p><strong>Entrenador:</strong> María González</p>
+                                <p><strong>Sala:</strong> Spinning 1</p>
+                                <p><strong>Inscritos:</strong> 15/20</p>
+                                <span class="badge badge-success">Disponible</span>
+                            </div>
+                        </div>
+                        
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h4>Yoga Restaurativo</h4>
+                                <p><i class="far fa-clock"></i> 11:00 AM - 12:00 PM</p>
+                            </div>
+                            <div class="class-body">
+                                <p><strong>Entrenador:</strong> Javier López</p>
+                                <p><strong>Sala:</strong> Yoga Studio</p>
+                                <p><strong>Inscritos:</strong> 12/15</p>
+                                <span class="badge badge-warning">Casi Lleno</span>
+                            </div>
+                        </div>
+                        
+                        <div class="class-card">
+                            <div class="class-header">
+                                <h4>CrossFit</h4>
+                                <p><i class="far fa-clock"></i> 4:00 PM - 5:00 PM</p>
+                            </div>
+                            <div class="class-body">
+                                <p><strong>Entrenador:</strong> Carlos Méndez</p>
+                                <p><strong>Sala:</strong> CrossFit Box</p>
+                                <p><strong>Inscritos:</strong> 18/20</p>
+                                <span class="badge badge-warning">Casi Lleno</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Módulo de Administración -->
+                <div id="admin" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-cog"></i>
+                        <h2>Administración del Gimnasio</h2>
+                    </div>
+                    
+                    <h3>Gestión de Configuraciones</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gym-name">Nombre del Gimnasio</label>
+                            <input type="text" id="gym-name" class="form-control" value="FitnessPro Center">
+                        </div>
+                        <div class="form-group">
+                            <label for="gym-phone">Teléfono de Contacto</label>
+                            <input type="text" id="gym-phone" class="form-control" value="+1 234 567 8900">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="opening-time">Horario de Apertura</label>
+                            <input type="time" id="opening-time" class="form-control" value="06:00">
+                        </div>
+                        <div class="form-group">
+                            <label for="closing-time">Horario de Cierre</label>
+                            <input type="time" id="closing-time" class="form-control" value="22:00">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthly-fee">Tarifa Mensual Base ($)</label>
+                        <input type="number" id="monthly-fee" class="form-control" value="50">
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn" id="save-settings">Guardar Configuración</button>
+                        <button class="btn btn-edit">Generar Reporte</button>
+                        <button class="btn btn-delete">Restablecer Valores</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Membresías Activas</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Precio</th>
+                                <th>Miembros</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Básica</td>
+                                <td>$50/mes</td>
+                                <td>150</td>
+                                <td><span class="badge badge-success">Activa</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Desactivar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Premium</td>
+                                <td>$80/mes</td>
+                                <td>89</td>
+                                <td><span class="badge badge-success">Activa</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Desactivar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Familiar</td>
+                                <td>$120/mes</td>
+                                <td>45</td>
+                                <td><span class="badge badge-success">Activa</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Desactivar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Módulo de Usuarios -->
+                <div id="users" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-users"></i>
+                        <h2>Gestión de Usuarios</h2>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn" id="add-user"><i class="fas fa-plus"></i> Agregar Usuario</button>
+                        <button class="btn btn-edit"><i class="fas fa-file-export"></i> Exportar Lista</button>
+                    </div>
+                    
+                    <h3>Miembros Activos</h3>
+                    <div id="users-list">
+                        <div class="user-card">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-info">
+                                <h4>Ana Martínez</h4>
+                                <p>Membresía: Premium • Fecha ingreso: 15/03/2023</p>
+                                <p>Clases esta semana: 4 • Próxima clase: Spinning (Hoy, 9:00 AM)</p>
+                            </div>
+                            <div class="user-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Suspender</button>
+                            </div>
+                        </div>
+                        
+                        <div class="user-card">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-info">
+                                <h4>Luis Rodríguez</h4>
+                                <p>Membresía: Básica • Fecha ingreso: 22/05/2023</p>
+                                <p>Clases esta semana: 2 • Próxima clase: CrossFit (Hoy, 4:00 PM)</p>
+                            </div>
+                            <div class="user-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Suspender</button>
+                            </div>
+                        </div>
+                        
+                        <div class="user-card">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-info">
+                                <h4>María Sánchez</h4>
+                                <p>Membresía: Familiar • Fecha ingreso: 10/01/2023</p>
+                                <p>Clases esta semana: 3 • Próxima clase: Yoga (Hoy, 11:00 AM)</p>
+                            </div>
+                            <div class="user-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Suspender</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Estadísticas de Usuarios</h3>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <i class="fas fa-user-plus"></i>
+                            <div class="stat-card-content">
+                                <h3>24</h3>
+                                <p>Nuevos este mes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-2">
+                            <i class="fas fa-user-times"></i>
+                            <div class="stat-card-content">
+                                <h3>5</h3>
+                                <p>Bajas este mes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-3">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="stat-card-content">
+                                <h3>87%</h3>
+                                <p>Retención anual</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Módulo de Clases -->
+                <div id="classes" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Gestión de Clases</h2>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn" id="add-class"><i class="fas fa-plus"></i> Agregar Clase</button>
+                        <button class="btn btn-edit"><i class="fas fa-calendar-week"></i> Ver Calendario</button>
+                    </div>
+                    
+                    <h3>Horario Semanal</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Clase</th>
+                                <th>Entrenador</th>
+                                <th>Día y Hora</th>
+                                <th>Sala</th>
+                                <th>Inscritos</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Spinning Avanzado</td>
+                                <td>María González</td>
+                                <td>Lunes, 9:00 AM</td>
+                                <td>Spinning 1</td>
+                                <td>15/20</td>
+                                <td><span class="badge badge-success">Activa</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Cancelar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Yoga Restaurativo</td>
+                                <td>Javier López</td>
+                                <td>Lunes, 11:00 AM</td>
+                                <td>Yoga Studio</td>
+                                <td>12/15</td>
+                                <td><span class="badge badge-success">Activa</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Cancelar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CrossFit</td>
+                                <td>Carlos Méndez</td>
+                                <td>Lunes, 4:00 PM</td>
+                                <td>CrossFit Box</td>
+                                <td>18/20</td>
+                                <td><span class="badge badge-warning">Casi Lleno</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Cancelar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Zumba</td>
+                                <td>Laura Fernández</td>
+                                <td>Martes, 6:00 PM</td>
+                                <td>Sala Principal</td>
+                                <td>22/25</td>
+                                <td><span class="badge badge-warning">Casi Lleno</span></td>
+                                <td>
+                                    <button class="btn btn-edit btn-small">Editar</button>
+                                    <button class="btn btn-delete btn-small">Cancelar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3 style="margin-top: 40px;">Tipos de Clases</h3>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <i class="fas fa-bicycle"></i>
+                            <div class="stat-card-content">
+                                <h3>8</h3>
+                                <p>Clases de Spinning</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-2">
+                            <i class="fas fa-spa"></i>
+                            <div class="stat-card-content">
+                                <h3>6</h3>
+                                <p>Clases de Yoga</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-3">
+                            <i class="fas fa-dumbbell"></i>
+                            <div class="stat-card-content">
+                                <h3>10</h3>
+                                <p>Clases de Fuerza</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info-4">
+                            <i class="fas fa-running"></i>
+                            <div class="stat-card-content">
+                                <h3>5</h3>
+                                <p>Clases de Cardio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Módulo de Entrenadores -->
+                <div id="trainers" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-user-tie"></i>
+                        <h2>Gestión de Entrenadores</h2>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn" id="add-trainer"><i class="fas fa-plus"></i> Contratar Entrenador</button>
+                    </div>
+                    
+                    <h3>Nuestro Equipo</h3>
+                    <div id="trainers-list">
+                        <div class="trainer-card">
+                            <div class="trainer-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="trainer-info">
+                                <h4>María González</h4>
+                                <p><strong>Especialidad:</strong> Spinning, Ciclismo Indoor</p>
+                                <p><strong>Experiencia:</strong> 8 años</p>
+                                <p><strong>Clases a cargo:</strong> Spinning Avanzado, Spinning Intermedio</p>
+                                <p><strong>Horario:</strong> Lunes a Viernes, 8:00 AM - 2:00 PM</p>
+                                <span class="badge badge-success">Disponible</span>
+                            </div>
+                            <div class="trainer-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Dar de Baja</button>
+                            </div>
+                        </div>
+                        
+                        <div class="trainer-card">
+                            <div class="trainer-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="trainer-info">
+                                <h4>Javier López</h4>
+                                <p><strong>Especialidad:</strong> Yoga, Pilates</p>
+                                <p><strong>Experiencia:</strong> 12 años</p>
+                                <p><strong>Clases a cargo:</strong> Yoga Restaurativo, Yoga Vinyasa, Pilates Mat</p>
+                                <p><strong>Horario:</strong> Lunes, Miércoles, Viernes 10:00 AM - 4:00 PM</p>
+                                <span class="badge badge-success">Disponible</span>
+                            </div>
+                            <div class="trainer-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Dar de Baja</button>
+                            </div>
+                        </div>
+                        
+                        <div class="trainer-card">
+                            <div class="trainer-img">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="trainer-info">
+                                <h4>Carlos Méndez</h4>
+                                <p><strong>Especialidad:</strong> CrossFit, Entrenamiento Funcional</p>
+                                <p><strong>Experiencia:</strong> 10 años</p>
+                                <p><strong>Clases a cargo:</strong> CrossFit, HIIT, Entrenamiento Funcional</p>
+                                <p><strong>Horario:</strong> Lunes a Jueves, 2:00 PM - 8:00 PM</p>
+                                <span class="badge badge-success">Disponible</span>
+                            </div>
+                            <div class="trainer-actions">
+                                <button class="btn btn-edit btn-small">Editar</button>
+                                <button class="btn btn-delete btn-small">Dar de Baja</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 FitnessPro - Sistema de Gestión de Gimnasio. Todos los derechos reservados.</p>
+            <p><i class="fas fa-envelope"></i> contacto@fitnesspro.com | <i class="fas fa-phone"></i> +1 234 567 8900</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación entre módulos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Referencias a elementos
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const moduleContents = document.querySelectorAll('.module-content');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenuClose = document.querySelector('.mobile-menu-close');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+
+            document.getElementById('logout-btn').addEventListener('click', function() {
+    window.location.href = "index.html";
+});
+
+
+            
+            // Función para cambiar de módulo
+            function switchModule(moduleId) {
+                // Ocultar todos los módulos
+                moduleContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar el módulo seleccionado
+                const activeModule = document.getElementById(moduleId);
+                if (activeModule) {
+                    activeModule.classList.add('active');
+                }
+                
+                // Actualizar enlaces activos en navegación principal
+                navLinks.forEach(link => {
+                    if (link.getAttribute('data-module') === moduleId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Actualizar enlaces activos en sidebar
+                sidebarLinks.forEach(link => {
+                    if (link.getAttribute('data-module') === moduleId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Cerrar menú móvil si está abierto
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuOverlay.classList.remove('active');
+                }
+            }
+            
+            // Agregar eventos a los enlaces de navegación principal
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const moduleId = this.getAttribute('data-module');
+                    switchModule(moduleId);
+                });
+            });
+            
+            // Agregar eventos a los enlaces del sidebar
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const moduleId = this.getAttribute('data-module');
+                    switchModule(moduleId);
+                });
+            });
+            
+            // Manejo del menú móvil
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+            });
+            
+            mobileMenuClose.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+            });
+            
+            mobileMenuOverlay.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+            });
+            
+            // Eventos para los botones de acción
+            document.getElementById('add-user').addEventListener('click', function() {
+                alert('Funcionalidad: Agregar nuevo usuario. En una implementación real, se abriría un formulario para registrar un nuevo miembro.');
+            });
+            
+            document.getElementById('add-class').addEventListener('click', function() {
+                alert('Funcionalidad: Agregar nueva clase. En una implementación real, se abriría un formulario para programar una nueva clase.');
+            });
+            
+            document.getElementById('add-trainer').addEventListener('click', function() {
+                alert('Funcionalidad: Contratar nuevo entrenador. En una implementación real, se abriría un formulario para registrar un nuevo entrenador.');
+            });
+            
+            document.getElementById('save-settings').addEventListener('click', function() {
+                alert('Configuración guardada exitosamente.');
+
+            });
+           
+
+
+            
+            // Inicializar con el módulo de vista general
+            switchModule('dashboard');
+        });
+    </script>
+</body>
+</html>

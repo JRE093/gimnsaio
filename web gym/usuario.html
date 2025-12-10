@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitnessPro - Mi Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        .user-header-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-profile i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .user-profile-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+        
+        .user-profile-info p {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 30px 0;
+        }
+        
+        .user-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .user-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Sidebar */
+        .user-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .membership-card {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .membership-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .membership-type {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .membership-date {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Content */
+        .user-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .module-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .module-title i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .module-title h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        /* Stats Cards */
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .user-stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .user-stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .user-stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .user-stat-card-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .user-stat-card-content p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        /* My Classes */
+        .my-classes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .my-class-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        .my-class-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+        }
+        
+        .my-class-header h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .my-class-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .my-class-body {
+            padding: 15px;
+        }
+        
+        .my-class-details p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .my-class-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        /* Class Schedule */
+        .class-schedule-table {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: #d5f4e6;
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: #fef5e7;
+            color: var(--warning-color);
+        }
+        
+        .badge-danger {
+            background-color: #fde8e8;
+            color: var(--accent-color);
+        }
+        
+        /* Progress */
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .user-header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .user-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .my-classes {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .class-schedule-table {
+                overflow-x: auto;
+            }
+            
+            table {
+                min-width: 600px;
+            }
+        }
+        
+        /* Module Content */
+        .module-content {
+            display: none;
+        }
+        
+        .module-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <h1>Fitness<span>Pro</span></h1>
+            </div>
+            
+            <div class="user-header-info">
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-profile-info">
+                        <h3>Ana Martínez</h3>
+                        <p>Miembro Premium</p>
+                    </div>
+                </div>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline btn-small" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="user-dashboard">
+            <!-- Sidebar -->
+            <aside class="user-sidebar">
+                <div class="membership-card">
+                    <div class="membership-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="membership-type">Premium</div>
+                    <p>Válida hasta: 15/07/2023</p>
+                    <p class="membership-date">Miembro desde: 15/03/2023</p>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="sidebar-link active" data-module="dashboard"><i class="fas fa-home"></i> Mi Panel</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="my-classes"><i class="fas fa-calendar-check"></i> Mis Clases</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="schedule"><i class="fas fa-calendar-alt"></i> Horario</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="progress"><i class="fas fa-chart-line"></i> Mi Progreso</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="profile"><i class="fas fa-user-cog"></i> Mi Perfil</a></li>
+                    <li><a href="#" class="sidebar-link" data-module="payments"><i class="fas fa-credit-card"></i> Pagos</a></li>
+                </ul>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="user-content">
+                <!-- Dashboard -->
+                <div id="dashboard" class="module-content active">
+                    <div class="module-title">
+                        <i class="fas fa-home"></i>
+                        <h2>Mi Panel de Control</h2>
+                    </div>
+                    
+                    <div class="user-stats">
+                        <div class="user-stat-card">
+                            <i class="fas fa-dumbbell user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>12</h3>
+                                <p>Clases este mes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-fire user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>4,280</h3>
+                                <p>Calorías quemadas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-trophy user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>24</h3>
+                                <p>Días consecutivos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-heart user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>78%</h3>
+                                <p>Asistencia mensual</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Próximas Clases</h3>
+                    <div class="my-classes">
+                        <div class="my-class-card">
+                            <div class="my-class-header">
+                                <h4>Spinning Avanzado</h4>
+                                <p><i class="far fa-clock"></i> Hoy, 9:00 AM - 10:00 AM</p>
+                            </div>
+                            <div class="my-class-body">
+                                <div class="my-class-details">
+                                    <p><strong>Entrenador:</strong> María González</p>
+                                    <p><strong>Sala:</strong> Spinning 1</p>
+                                    <p><strong>Inscritos:</strong> 15/20</p>
+                                </div>
+                                <div class="my-class-actions">
+                                    <span class="badge badge-success">Inscrito</span>
+                                    <button class="btn btn-warning btn-small cancel-class-btn" data-class="spinning">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="my-class-card">
+                            <div class="my-class-header">
+                                <h4>Yoga Restaurativo</h4>
+                                <p><i class="far fa-clock"></i> Hoy, 11:00 AM - 12:00 PM</p>
+                            </div>
+                            <div class="my-class-body">
+                                <div class="my-class-details">
+                                    <p><strong>Entrenador:</strong> Javier López</p>
+                                    <p><strong>Sala:</strong> Yoga Studio</p>
+                                    <p><strong>Inscritos:</strong> 12/15</p>
+                                </div>
+                                <div class="my-class-actions">
+                                    <span class="badge badge-success">Inscrito</span>
+                                    <button class="btn btn-warning btn-small cancel-class-btn" data-class="yoga">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <span>Mi objetivo mensual: 16 clases</span>
+                            <span>12/16 (75%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mis Clases -->
+                <div id="my-classes" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-calendar-check"></i>
+                        <h2>Mis Clases Inscritas</h2>
+                    </div>
+                    
+                    <div class="actions" style="margin-bottom: 20px;">
+                        <button class="btn btn-primary" id="browse-classes">
+                            <i class="fas fa-search"></i> Buscar Más Clases
+                        </button>
+                    </div>
+                    
+                    <h3>Clases de esta Semana</h3>
+                    <div class="my-classes">
+                        <div class="my-class-card">
+                            <div class="my-class-header">
+                                <h4>Spinning Avanzado</h4>
+                                <p><i class="far fa-clock"></i> Lunes, 9:00 AM - 10:00 AM</p>
+                            </div>
+                            <div class="my-class-body">
+                                <div class="my-class-details">
+                                    <p><strong>Entrenador:</strong> María González</p>
+                                    <p><strong>Sala:</strong> Spinning 1</p>
+                                    <p><strong>Estado:</strong> Confirmada</p>
+                                </div>
+                                <div class="my-class-actions">
+                                    <span class="badge badge-success">Inscrito</span>
+                                    <button class="btn btn-warning btn-small cancel-class-btn" data-class="spinning">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="my-class-card">
+                            <div class="my-class-header">
+                                <h4>Yoga Restaurativo</h4>
+                                <p><i class="far fa-clock"></i> Lunes, 11:00 AM - 12:00 PM</p>
+                            </div>
+                            <div class="my-class-body">
+                                <div class="my-class-details">
+                                    <p><strong>Entrenador:</strong> Javier López</p>
+                                    <p><strong>Sala:</strong> Yoga Studio</p>
+                                    <p><strong>Estado:</strong> Confirmada</p>
+                                </div>
+                                <div class="my-class-actions">
+                                    <span class="badge badge-success">Inscrito</span>
+                                    <button class="btn btn-warning btn-small cancel-class-btn" data-class="yoga">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="my-class-card">
+                            <div class="my-class-header">
+                                <h4>CrossFit</h4>
+                                <p><i class="far fa-clock"></i> Miércoles, 4:00 PM - 5:00 PM</p>
+                            </div>
+                            <div class="my-class-body">
+                                <div class="my-class-details">
+                                    <p><strong>Entrenador:</strong> Carlos Méndez</p>
+                                    <p><strong>Sala:</strong> CrossFit Box</p>
+                                    <p><strong>Estado:</strong> Confirmada</p>
+                                </div>
+                                <div class="my-class-actions">
+                                    <span class="badge badge-success">Inscrito</span>
+                                    <button class="btn btn-warning btn-small cancel-class-btn" data-class="crossfit">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Historial de Clases</h3>
+                    <div class="class-schedule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Clase</th>
+                                    <th>Fecha</th>
+                                    <th>Entrenador</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Zumba</td>
+                                    <td>15/06/2023</td>
+                                    <td>Laura Fernández</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Spinning Intermedio</td>
+                                    <td>14/06/2023</td>
+                                    <td>María González</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Yoga Vinyasa</td>
+                                    <td>12/06/2023</td>
+                                    <td>Javier López</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>HIIT</td>
+                                    <td>10/06/2023</td>
+                                    <td>Carlos Méndez</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Horario -->
+                <div id="schedule" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Horario de Clases</h2>
+                    </div>
+                    
+                    <div class="actions" style="margin-bottom: 20px;">
+                        <button class="btn btn-primary" id="filter-morning">
+                            <i class="fas fa-sun"></i> Mañana
+                        </button>
+                        <button class="btn btn-primary" id="filter-afternoon">
+                            <i class="fas fa-cloud-sun"></i> Tarde
+                        </button>
+                        <button class="btn btn-primary" id="filter-evening">
+                            <i class="fas fa-moon"></i> Noche
+                        </button>
+                        <button class="btn btn-outline" id="filter-all">
+                            Todas
+                        </button>
+                    </div>
+                    
+                    <h3>Clases Disponibles para Hoy</h3>
+                    <div class="class-schedule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Clase</th>
+                                    <th>Entrenador</th>
+                                    <th>Sala</th>
+                                    <th>Disponibilidad</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>9:00 AM</td>
+                                    <td>Spinning Avanzado</td>
+                                    <td>María González</td>
+                                    <td>Spinning 1</td>
+                                    <td>5/20 cupos</td>
+                                    <td><button class="btn btn-success btn-small join-class-btn" data-class="spinning">Inscribirse</button></td>
+                                </tr>
+                                <tr>
+                                    <td>11:00 AM</td>
+                                    <td>Yoga Restaurativo</td>
+                                    <td>Javier López</td>
+                                    <td>Yoga Studio</td>
+                                    <td>3/15 cupos</td>
+                                    <td><button class="btn btn-success btn-small join-class-btn" data-class="yoga">Inscribirse</button></td>
+                                </tr>
+                                <tr>
+                                    <td>4:00 PM</td>
+                                    <td>CrossFit</td>
+                                    <td>Carlos Méndez</td>
+                                    <td>CrossFit Box</td>
+                                    <td>2/20 cupos</td>
+                                    <td><button class="btn btn-success btn-small join-class-btn" data-class="crossfit">Inscribirse</button></td>
+                                </tr>
+                                <tr>
+                                    <td>6:00 PM</td>
+                                    <td>Zumba</td>
+                                    <td>Laura Fernández</td>
+                                    <td>Sala Principal</td>
+                                    <td>8/25 cupos</td>
+                                    <td><button class="btn btn-success btn-small join-class-btn" data-class="zumba">Inscribirse</button></td>
+                                </tr>
+                                <tr>
+                                    <td>7:30 PM</td>
+                                    <td>Pilates</td>
+                                    <td>Javier López</td>
+                                    <td>Yoga Studio</td>
+                                    <td>10/15 cupos</td>
+                                    <td><button class="btn btn-success btn-small join-class-btn" data-class="pilates">Inscribirse</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Mi Progreso -->
+                <div id="progress" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Mi Progreso</h2>
+                    </div>
+                    
+                    <div class="user-stats">
+                        <div class="user-stat-card">
+                            <i class="fas fa-weight user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>68.5 kg</h3>
+                                <p>Peso actual</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-ruler-vertical user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>165 cm</h3>
+                                <p>Estatura</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-heartbeat user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>72</h3>
+                                <p>Frecuencia cardíaca en reposo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="user-stat-card">
+                            <i class="fas fa-burn user-stat-icon"></i>
+                            <div class="user-stat-card-content">
+                                <h3>24%</h3>
+                                <p>Grasa corporal</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Mi Evolución</h3>
+                    <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-top: 20px;">
+                        <p><strong>Objetivo principal:</strong> Pérdida de peso y tonificación muscular</p>
+                        <p><strong>Inicio:</strong> 15/03/2023 - 74.2 kg</p>
+                        <p><strong>Actual:</strong> 68.5 kg (disminución de 5.7 kg)</p>
+                        <p><strong>Próximo objetivo:</strong> 66 kg para el 15/08/2023</p>
+                        
+                        <div class="progress-container" style="margin-top: 20px;">
+                            <div class="progress-header">
+                                <span>Progreso hacia mi objetivo</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Logros</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div style="background-color: white; padding: 15px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); text-align: center;">
+                            <i class="fas fa-trophy" style="font-size: 2rem; color: gold; margin-bottom: 10px;"></i>
+                            <p><strong>Primer mes</strong></p>
+                            <p>8 clases completadas</p>
+                        </div>
+                        
+                        <div style="background-color: white; padding: 15px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); text-align: center;">
+                            <i class="fas fa-fire" style="font-size: 2rem; color: orange; margin-bottom: 10px;"></i>
+                            <p><strong>Quemador</strong></p>
+                            <p>1,000+ calorías en una semana</p>
+                        </div>
+                        
+                        <div style="background-color: white; padding: 15px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); text-align: center;">
+                            <i class="fas fa-dumbbell" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 10px;"></i>
+                            <p><strong>Consistencia</strong></p>
+                            <p>24 días consecutivos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mi Perfil -->
+                <div id="profile" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-user-cog"></i>
+                        <h2>Mi Perfil</h2>
+                    </div>
+                    
+                    <div style="background-color: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                        <div style="display: flex; gap: 30px; margin-bottom: 30px;">
+                            <div style="text-align: center;">
+                                <i class="fas fa-user-circle" style="font-size: 6rem; color: var(--primary-color);"></i>
+                                <button class="btn btn-outline" style="margin-top: 10px;">
+                                    <i class="fas fa-camera"></i> Cambiar foto
+                                </button>
+                            </div>
+                            
+                            <div style="flex: 1;">
+                                <h3 style="margin-bottom: 20px;">Información Personal</h3>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                    <div>
+                                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Nombre completo</label>
+                                        <input type="text" value="Ana Martínez" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    </div>
+                                    
+                                    <div>
+                                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Correo electrónico</label>
+                                        <input type="email" value="ana.martinez@email.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    </div>
+                                    
+                                    <div>
+                                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Teléfono</label>
+                                        <input type="tel" value="+1 234 567 890" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    </div>
+                                    
+                                    <div>
+                                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Fecha de nacimiento</label>
+                                        <input type="date" value="1990-05-15" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Dirección</label>
+                                    <input type="text" value="Calle Principal 123, Ciudad" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                </div>
+                                
+                                <div style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Preferencias de notificación</label>
+                                    <div>
+                                        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                            <input type="checkbox" checked> Recordatorios de clase
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                            <input type="checkbox" checked> Noticias del gimnasio
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 10px;">
+                                            <input type="checkbox"> Ofertas especiales
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary" id="save-profile">
+                                    <i class="fas fa-save"></i> Guardar Cambios
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagos -->
+                <div id="payments" class="module-content">
+                    <div class="module-title">
+                        <i class="fas fa-credit-card"></i>
+                        <h2>Mis Pagos y Facturación</h2>
+                    </div>
+                    
+                    <div style="background-color: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-bottom: 30px;">
+                        <h3 style="margin-bottom: 20px;">Estado de Membresía</h3>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div>
+                                <p><strong>Tipo de membresía:</strong> Premium</p>
+                                <p><strong>Pago mensual:</strong> $80.00</p>
+                                <p><strong>Próximo pago:</strong> 15/07/2023</p>
+                            </div>
+                            
+                            <div>
+                                <p><strong>Método de pago:</strong> Tarjeta Visa terminada en 4242</p>
+                                <p><strong>Estado:</strong> <span class="badge badge-success">Activa</span></p>
+                                <button class="btn btn-outline btn-small" style="margin-top: 10px;">
+                                    <i class="fas fa-edit"></i> Cambiar método de pago
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Historial de Pagos</h3>
+                    <div class="class-schedule-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Concepto</th>
+                                    <th>Monto</th>
+                                    <th>Método</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>15/06/2023</td>
+                                    <td>Membresía Premium - Junio 2023</td>
+                                    <td>$80.00</td>
+                                    <td>Visa ****4242</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn btn-outline btn-small">Ver recibo</button></td>
+                                </tr>
+                                <tr>
+                                    <td>15/05/2023</td>
+                                    <td>Membresía Premium - Mayo 2023</td>
+                                    <td>$80.00</td>
+                                    <td>Visa ****4242</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn btn-outline btn-small">Ver recibo</button></td>
+                                </tr>
+                                <tr>
+                                    <td>15/04/2023</td>
+                                    <td>Membresía Premium - Abril 2023</td>
+                                    <td>$80.00</td>
+                                    <td>Visa ****4242</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn btn-outline btn-small">Ver recibo</button></td>
+                                </tr>
+                                <tr>
+                                    <td>15/03/2023</td>
+                                    <td>Inscripción + Membresía Premium</td>
+                                    <td>$120.00</td>
+                                    <td>Visa ****4242</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn btn-outline btn-small">Ver recibo</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 FitnessPro - Mi Panel de Usuario. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-question-circle"></i> Ayuda</a>
+                <a href="#"><i class="fas fa-phone"></i> Contacto</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Referencias a elementos
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            const moduleContents = document.querySelectorAll('.module-content');
+            const cancelClassBtns = document.querySelectorAll('.cancel-class-btn');
+            const joinClassBtns = document.querySelectorAll('.join-class-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const saveProfileBtn = document.getElementById('save-profile');
+            const browseClassesBtn = document.getElementById('browse-classes');
+            const filterButtons = document.querySelectorAll('#filter-morning, #filter-afternoon, #filter-evening, #filter-all');
+            
+            document.getElementById('logout-btn').addEventListener('click', function() {
+    window.location.href = "index.html";
+});
+
+            // Función para cambiar de módulo
+            function switchModule(moduleId) {
+                // Ocultar todos los módulos
+                moduleContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar el módulo seleccionado
+                const activeModule = document.getElementById(moduleId);
+                if (activeModule) {
+                    activeModule.classList.add('active');
+                }
+                
+                // Actualizar enlaces activos en sidebar
+                sidebarLinks.forEach(link => {
+                    if (link.getAttribute('data-module') === moduleId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Agregar eventos a los enlaces del sidebar
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const moduleId = this.getAttribute('data-module');
+                    switchModule(moduleId);
+                });
+            });
+            
+            // Cancelar clase
+            cancelClassBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const className = this.getAttribute('data-class');
+                    if (confirm(`¿Estás seguro de que quieres cancelar tu inscripción a esta clase?`)) {
+                        this.closest('.my-class-card').style.opacity = '0.5';
+                        this.innerHTML = '<i class="fas fa-check"></i> Cancelada';
+                        this.classList.remove('btn-warning');
+                        this.classList.add('btn-outline');
+                        this.disabled = true;
+                        
+                        // Actualizar badge
+                        const badge = this.parentElement.querySelector('.badge');
+                        badge.textContent = 'Cancelada';
+                        badge.className = 'badge badge-danger';
+                        
+                        alert('Tu inscripción ha sido cancelada exitosamente.');
+                    }
+                });
+            });
+            
+            // Inscribirse a una clase
+            joinClassBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const className = this.getAttribute('data-class');
+                    this.innerHTML = '<i class="fas fa-check"></i> Inscrito';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-outline');
+                    this.disabled = true;
+                    
+                    // Actualizar disponibilidad en la tabla
+                    const row = this.closest('tr');
+                    const availabilityCell = row.cells[4];
+                    const currentText = availabilityCell.textContent;
+                    const match = currentText.match(/(\d+)\/(\d+)/);
+                    
+                    if (match) {
+                        const current = parseInt(match[1]);
+                        const total = parseInt(match[2]);
+                        if (current > 0) {
+                            availabilityCell.textContent = `${current-1}/${total} cupos`;
+                        }
+                    }
+                    
+                    alert(`Te has inscrito exitosamente a la clase de ${className}.`);
+                });
+            });
+            
+            // Cerrar sesión
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                    alert('Sesión cerrada exitosamente. Redirigiendo a la página de inicio...');
+                    // En una aplicación real, aquí se redirigiría al login
+                }
+            });
+            
+            // Guardar perfil
+            saveProfileBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-check"></i> Guardado';
+                    alert('Tu perfil ha sido actualizado exitosamente.');
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-save"></i> Guardar Cambios';
+                    }, 2000);
+                }, 1000);
+            });
+            
+            // Buscar más clases
+            browseClassesBtn.addEventListener('click', function() {
+                switchModule('schedule');
+            });
+            
+            // Filtros de horario
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover clase activa de todos los botones
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active');
+                        if (b.id !== 'filter-all') {
+                            b.classList.remove('btn-primary');
+                            b.classList.add('btn-outline');
+                        }
+                    });
+                    
+                    // Añadir clase activa al botón clickeado
+                    this.classList.add('active');
+                    if (this.id !== 'filter-all') {
+                        this.classList.add('btn-primary');
+                        this.classList.remove('btn-outline');
+                    }
+                    
+                    // En una implementación real, aquí se filtrarían las clases
+                    alert(`Filtro aplicado: ${this.textContent.trim()}`);
+                });
+            });
+            
+            // Inicializar con el módulo de dashboard
+            switchModule('dashboard');
+        });
+    </script>
+</body>
+</html>
